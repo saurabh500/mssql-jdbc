@@ -70,7 +70,7 @@ final class DDC {
             case NUMERIC:
             case MONEY:
             case SMALLMONEY:
-                return new BigDecimal(Integer.toString(intValue));
+                return BigDecimal.valueOf(intValue);
             case FLOAT:
             case DOUBLE:
                 return (double) intValue;
@@ -124,7 +124,7 @@ final class DDC {
             case NUMERIC:
             case MONEY:
             case SMALLMONEY:
-                return new BigDecimal(Long.toString(longVal));
+                return BigDecimal.valueOf(longVal);
             case FLOAT:
             case DOUBLE:
                 return (double) longVal;
@@ -180,7 +180,7 @@ final class DDC {
                     case NUMERIC:
                     case MONEY:
                     case SMALLMONEY:
-                        return new BigDecimal(Long.toString(longVal));
+                        return BigDecimal.valueOf(longVal);
                     case FLOAT:
                         return (double) longVal;
                     case REAL:
@@ -303,7 +303,7 @@ final class DDC {
             case NUMERIC:
             case MONEY:
             case SMALLMONEY:
-                return new BigDecimal(Double.toString(doubleVal));
+                return BigDecimal.valueOf(doubleVal);
             case BINARY:
                 return convertLongToBytes(Double.doubleToRawLongBits(doubleVal));
             default:
@@ -401,7 +401,7 @@ final class DDC {
                 return bigDecimalVal.shortValue();
             case BIT:
             case BOOLEAN:
-                return 0 != bigDecimalVal.compareTo(BigDecimal.valueOf(0));
+                return bigDecimalVal.signum() != 0;
             case BIGINT:
                 return bigDecimalVal.longValue();
             case BINARY:
@@ -444,7 +444,7 @@ final class DDC {
                 return bigDecimalVal.shortValue();
             case BIT:
             case BOOLEAN:
-                return 0 != bigDecimalVal.compareTo(BigDecimal.valueOf(0));
+                return bigDecimalVal.signum() != 0;
             case BIGINT:
                 return bigDecimalVal.longValue();
             case BINARY:

@@ -4333,13 +4333,11 @@ final class TDSWriter {
 
                     writeBytes(streamByteBuffer, 0, charsToWrite);
                 } else {
-                    bytesToWrite = 0;
-                    byte[] charBytes;
-                    for (int charsCopied = 0; charsCopied < charsToWrite; ++charsCopied) {
-                        charBytes = new String(streamCharBuffer[charsCopied] + "").getBytes(charSet);
-                        System.arraycopy(charBytes, 0, streamByteBuffer, bytesToWrite, charBytes.length);
-                        bytesToWrite += charBytes.length;
-                    }
+                    // Batch-convert the entire chunk at once instead of per-character
+                    // String + getBytes() allocation (eliminates 3 objects per character).
+                    byte[] charBytes = new String(streamCharBuffer, 0, charsToWrite).getBytes(charSet);
+                    bytesToWrite = charBytes.length;
+                    System.arraycopy(charBytes, 0, streamByteBuffer, 0, bytesToWrite);
 
                     writeInt(bytesToWrite);
                     writeBytes(streamByteBuffer, 0, bytesToWrite);
@@ -7189,7 +7187,6 @@ final class TDSReader implements Serializable {
         byte[] bytes = new byte[byteLength];
         readBytes(bytes, 0, byteLength);
         return Util.readUnicodeString(bytes, 0, byteLength, con);
-
     }
 
     final char readChar() throws SQLServerException {
